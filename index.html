@@ -4,10 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Dashboard THOYYIBA MUBAROKA</title>
-<link rel="icon" href="logo.png.jpeg" type="image/jpeg">
 <style>
-:root{--bg:#f4f7f2;--card:#fff;--text:#1d2b1f;--muted:#66756a;--line:#dfe7dc;--green:#1f8a4c;--red:#c9402f;--accent:#2e7d32;--soft:#eaf4e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+:root{--bg:#f4f7f2;--card:#fff;--text:#1d2b1f;--muted:#66756a;--line:#dfe7dc;--green:#1f8a4c;--red:#c9402f;--accent:#2e7d32;--soft:#eaf4e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a14;--card:#1b251e;--text:#e8f0e9;--muted:#93a597;--line:#2b392f;--green:#4cc27d;--red:#ff7a68;--accent:#5fcf86;--soft:#223328;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121a14;--card:#1b251e;--text:#e8f0e9;--muted:#93a597;--line:#2b392f;--green:#4cc27d;--red:#ff7a68;--accent:#5fcf86;--soft:#223328;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
 .wrap{max-width:1000px;margin:0 auto;padding:16px}
@@ -43,15 +45,18 @@ td.n,th.n{text-align:right}
 .note{font-size:.78rem;color:var(--muted);margin-top:10px}
 h2{font-size:1rem;margin:0 0 10px}
 .hide{display:none}
-.brand{display:flex;align-items:center;gap:12px}.brand img{border-radius:50%;flex:none;object-fit:cover}
+.brand{display:flex;align-items:center;gap:12px}.brand img{border-radius:50%;flex:none}
 .muted{color:var(--muted)}
+.pill{font-size:.78rem;font-weight:600;padding:6px 12px;border-radius:999px;background:#fdeccf;color:#8a5a00}
+.pill.ok{background:var(--soft);color:var(--green)}
+.pill.err{background:#fbe3df;color:var(--red)}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
-<div class="brand"><img src="logo.png.jpeg" alt="Logo Thoyyiba Mubaroka" width="56" height="56" onerror="this.style.display='none'"><h1>THOYYIBA MUBAROKA<small>Toko Sayur · Dashboard Kas Harian &amp; Laba Rugi</small><small id="addr"></small></h1></div>
-<div id="today" class="note"></div>
+<div class="brand"><img src="data:image/png;base64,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" alt="Logo Thoyyiba Mubaroka" width="56" height="56"><h1>THOYYIBA MUBAROKA<small>Toko Sayur · Dashboard Kas Harian &amp; Laba Rugi</small><small id="addr"></small></h1></div>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span id="cloud" class="pill">Menghubungkan Cloud...</span><span id="today" class="note" style="margin:0"></span></div>
 </header>
 
 <div class="kpis">
@@ -108,6 +113,7 @@ h2{font-size:1rem;margin:0 0 10px}
 </div>
 </section>
 
+
 <div class="row" style="margin-top:14px;justify-content:flex-end;align-items:center">
 <span id="cf" class="note hide">Hapus semua data transaksi?</span>
 <button class="btn ghost sm" id="clr">Kosongkan data</button>
@@ -116,11 +122,10 @@ h2{font-size:1rem;margin:0 0 10px}
 <button class="btn ghost sm" id="smp">Muat data contoh</button>
 </div>
 </div>
-<script>
-const SB_URL = 'https://supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpjZ211cW52dHlldmh1cGFmeXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjIxNjYsImV4cCI6MjExMjE5ODE2Nn0.Y0oEMMesvw1tOGdOZpWUcDpW10YbeNciRlEeKMYG950';
-const HDR = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const K='thoyyiba-kas-v1';
 const IN=['Sayur','Lalapan','Cabai','Bawang','Bumbu','Buah dan Lauk','Lainnya'];
 const PR={
 'Sayur':['Wortel Berastagi','Kubis','Kembang Kol','Brokoli','Sawi Putih','Pakcoy','Buncis','Kecambah','Kangkung Cabut','Kacang Panjang','Terong Ungu','Kentang Besar','Onclang','Seledri','Sawi Hijau','Tomat Hijau','Tomat Sayur','Tomat Buah','Jamur Tiram','Labu Hijau','Kubis Ungu','Wortel Lokal','Gambas','Kangkung Potong','Labu Siyem'],
@@ -130,62 +135,127 @@ const PR={
 'Bumbu':['Laos','Jahe','Kencur','Serai','Daun Jeruk','Daun So','Kunyit','Temu Kunci','Lada Utuh','Ketumbar Utuh','Kemiri Utuh','Biji Pala','Jinten'],
 'Buah dan Lauk':['Telur Ayam Negeri','Ikan Lele','Jeruk Lokal','Pisang Sobo Pipit']};
 const OUT=['Pembelian Barang (HPP)','Gaji Karyawan','Sewa Tempat','Listrik & Air','Transport','Kemasan (plastik, karung)','Lain-lain'];
-
 const $=id=>document.getElementById(id);
 const rp=n=>(n<0?'-':'')+'Rp '+Math.abs(Math.round(n)).toLocaleString('id-ID');
-const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const TODAY=iso(new Date());
 const fmtD=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
-let S={saldoAwal:2000000,alamat:'Jl. Pelajar, Kacurejo, Banget, Kecamatan Kaliwungu, Kabupaten Kudus, Jawa Tengah 59332',nisab:7640144,tx:[]};
-let vd=TODAY,vm=TODAY.slice(0,7),busy=false;
+// ====== ISI DUA BARIS INI DARI SUPABASE: Project Settings > API ======
+const SUPABASE_URL='https://jcgmuqnvtyevhupafyra.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpjZ211cW52dHlldmh1cGFmeXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjIxNjYsImV4cCI6MjExMjE5ODE2Nn0.Y0oEMMesvw1tOGdOZpWUcDpW10YbeNciRlEeKMYG950';
+// =====================================================================
+const DEF_NISAB=7640144;
+const DEF_ALAMAT='Jl. Pelajar, Kacurejo, Banget, Kecamatan Kaliwungu, Kabupaten Kudus, Jawa Tengah 59332';
+let S={saldoAwal:0,nisab:DEF_NISAB,alamat:DEF_ALAMAT,tx:[]};
+let sb=null;
+const setCloud=(t,c)=>{const e=$('cloud');e.textContent=t;e.className='pill'+(c?' '+c:'')};
+const jam=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 
-async function sb(path,method='GET',body=null){
-  const o={method,headers:HDR,cache:'no-store'};
-  if(body)o.body=JSON.stringify(body);
-  const r=await fetch(SB_URL+'/rest/v1/'+path,o);
-  if(!r.ok)throw new Error(await r.text());
-  return method==='DELETE'?[]:await r.json();
-}
-
-async function syncCloud(){
-  if(busy)return;
-  try{
-    const [cfg,rows]=await Promise.all([
-      sb('kas_pengaturan?id=eq.1'),
-      sb('kas_transaksi?select=*&order=id.asc')
-    ]);
-    if(cfg&&cfg[0]){
-      S.saldoAwal=Number(cfg[0].saldo_awal)||0;
-      S.alamat=cfg[0].alamat||'';
-      S.nisab=Number(cfg[0].nisab)||7640144;
-      if(document.activeElement!==$('so'))$('so').value=S.saldoAwal;
-      if(document.activeElement!==$('al'))$('al').value=S.alamat;
-      if(document.activeElement!==$('zn'))$('zn').value=S.nisab;
-    }
-    S.tx=(rows||[]).map(x=>({id:x.id,date:x.tanggal,type:x.jenis,cat:x.kategori,prod:x.produk||'',desc:x.keterangan,amt:Number(x.jumlah)||0}));
-    $('today').innerHTML='<span style="background:#ddf0e4;color:#1e6b43;padding:4px 10px;border-radius:99px;font-weight:600;margin-right:8px;">● Cloud Aktif</span>'+fmtD(TODAY);
-    showAddr();render();
-  }catch(e){
-    $('today').innerHTML='<span style="background:#fbeed6;color:#9a5208;padding:4px 10px;border-radius:99px;font-weight:600;margin-right:8px;">Menghubungkan Cloud...</span>'+fmtD(TODAY);
+function seedRows(){
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),last=now.getDate(),rows=[];
+  const add=(d,tipe,kategori,keterangan,jumlah)=>rows.push({tanggal:iso(new Date(y,m,d)),tipe,kategori,keterangan,jumlah});
+  for(let d=1;d<=last;d++){
+    add(d,'in','Sayur','Penjualan harian',900000+((d*137)%7)*85000);
+    add(d,'out','Pembelian Barang (HPP)','Belanja sayur di pasar induk',520000+((d*91)%5)*40000);
+    add(d,'out','Transport','Ongkos angkut',25000);
+    if(d%2===0)add(d,'out','Kemasan (plastik, karung)','Plastik & karung',30000);
+    if(d%4===0)add(d,'in','Bumbu','Penjualan bumbu & telur',150000);
+    if(d===1)add(d,'out','Sewa Tempat','Sewa lapak bulanan',1500000);
+    if(d===3)add(d,'out','Listrik & Air','Tagihan listrik & air',250000);
+    if(d===5)add(d,'out','Gaji Karyawan','Gaji karyawan',300000);
   }
+  return rows;
 }
 
-async function saveCfg(){
-  busy=true;
-  await sb('kas_pengaturan?id=eq.1','PATCH',{saldo_awal:S.saldoAwal,alamat:S.alamat,nisab:S.nisab});
-  busy=false;
+function initCloud(){
+  if(!window.supabase){setCloud('Library Supabase gagal dimuat (cek internet)','err');return false}
+  if(/GANTI/.test(SUPABASE_URL+SUPABASE_KEY)){setCloud('Cloud belum diatur: isi SUPABASE_URL & SUPABASE_KEY','err');return false}
+  if(!/^https:\/\/[a-z0-9]+\.supabase\.co\/?$/i.test(SUPABASE_URL.trim())){setCloud('SUPABASE_URL salah: harus https://KODEPROJECT.supabase.co','err');return false}
+  sb=window.supabase.createClient(SUPABASE_URL.trim().replace(/\/$/,''),SUPABASE_KEY.trim());
+  return true;
 }
+
+async function fetchAllTx(){
+  let out=[],from=0;const step=1000;
+  for(;;){
+    const {data,error}=await sb.from('kas_transaksi').select('*').order('id',{ascending:true}).range(from,from+step-1);
+    if(error)throw error;
+    out=out.concat(data);
+    if(data.length<step)break;
+    from+=step;
+  }
+  return out;
+}
+
+function syncInputs(){
+  if(document.activeElement!==$('so'))$('so').value=S.saldoAwal;
+  if(document.activeElement!==$('zn'))$('zn').value=S.nisab;
+  if(document.activeElement!==$('al'))$('al').value=S.alamat||'';
+}
+
+let loading=false,again=false;
+async function loadAll(){
+  if(!sb)return;
+  if(loading){again=true;return}
+  loading=true;
+  try{
+    let {data:st,error:e1}=await sb.from('kas_pengaturan').select('*').eq('id',1).maybeSingle();
+    if(e1)throw e1;
+    if(!st){
+      const ins=await sb.from('kas_pengaturan').insert({id:1,saldo_awal:0,nisab:DEF_NISAB,alamat:DEF_ALAMAT}).select().single();
+      if(ins.error)throw ins.error;
+      st=ins.data;
+    }
+    const rows=await fetchAllTx();
+    S.saldoAwal=Number(st.saldo_awal)||0;
+    S.nisab=Number(st.nisab)>0?Number(st.nisab):DEF_NISAB;
+    S.alamat=st.alamat||DEF_ALAMAT;
+    S.tx=rows.map(r=>({id:r.id,date:r.tanggal,type:r.tipe,cat:r.kategori,desc:r.keterangan,amt:Number(r.jumlah),prod:r.produk||''}));
+    syncInputs();showAddr();render();
+    setCloud('Cloud aktif · tersinkron '+jam(),'ok');
+  }catch(e){
+    console.error(e);
+    setCloud('Gagal terhubung: '+(e&&e.message?e.message:e),'err');
+  }
+  loading=false;
+  if(again){again=false;loadAll()}
+}
+
+function listen(){
+  sb.channel('kas-live')
+    .on('postgres_changes',{event:'*',schema:'public',table:'kas_transaksi'},()=>loadAll())
+    .on('postgres_changes',{event:'*',schema:'public',table:'kas_pengaturan'},()=>loadAll())
+    .subscribe();
+  setInterval(loadAll,30000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAll()});
+  window.addEventListener('online',loadAll);
+}
+
+async function saveSet(p){
+  if(!sb){setCloud('Cloud belum terhubung','err');return}
+  Object.assign(S,p);showAddr();render();
+  const {error}=await sb.from('kas_pengaturan').upsert({id:1,saldo_awal:S.saldoAwal,nisab:S.nisab,alamat:S.alamat});
+  if(error){setCloud('Gagal menyimpan: '+error.message,'err');return}
+  setCloud('Tersimpan di cloud · '+jam(),'ok');
+}
+
+
+let vd=TODAY,vm=TODAY.slice(0,7);
 const sum=(arr,t)=>arr.filter(x=>x.type===t).reduce((a,x)=>a+x.amt,0);
-function fillCat(){const list=$('ft').value==='out'?OUT:IN;$('fc').innerHTML=list.map(c=>'<option>'+esc(c)+'</option>').join('');}
+
+function fillCat(){
+  const list=$('ft').value==='out'?OUT:IN;
+  $('fc').innerHTML=list.map(c=>'<option>'+esc(c)+'</option>').join('');
+}
+
 function fillProd(){
   const l=PR[$('fc').value]||[],inn=$('ft').value==='in';
   $('prow').classList.toggle('hide',!inn||!l.length);
   $('fp').innerHTML='<option value="">— pilih produk —</option>'+l.map(n=>'<option>'+esc(n)+'</option>').join('')+'<option value="">Lainnya (ketik di keterangan)</option>';
 }
 function showAddr(){$('addr').textContent=S.alamat?'📍 '+S.alamat:'📍 Alamat belum diisi'}
-
 function render(){
   const all=S.tx;
   const saldo=S.saldoAwal+sum(all,'in')-sum(all,'out');
@@ -199,6 +269,7 @@ function render(){
   const beban=mon.filter(x=>x.type==='out'&&x.cat!==OUT[0]).reduce((a,x)=>a+x.amt,0);
   const laba=mi-hpp-beban;
 
+  $('today').textContent=fmtD(TODAY);
   $('k1').textContent=rp(saldo);$('k1').className=saldo<0?'neg':'';
   $('k2l').textContent='Kas masuk · '+new Date(vd+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
   $('k3l').textContent='Kas keluar · '+new Date(vd+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
@@ -230,6 +301,7 @@ function render(){
   h+='<tr class="t"><td>ZAKAT YANG HARUS DIBAYAR (2,5%)</td><td class="n '+(ok?'pos':'muted')+'">'+rp(zk)+'</td></tr>';
   $('lr').innerHTML=h;
 
+
   const [yy,mm]=vm.split('-').map(Number),nd=new Date(yy,mm,0).getDate();
   const ins=[],outs=[];
   for(let d=1;d<=nd;d++){const ds=vm+'-'+String(d).padStart(2,'0');const dx=mon.filter(x=>x.date===ds);ins.push(sum(dx,'in'));outs.push(sum(dx,'out'));}
@@ -243,68 +315,54 @@ function tab(n){
 }
 $('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
 $('ft').onchange=()=>{fillCat();fillProd()};$('fc').onchange=fillProd;
-$('al').onchange=e=>{S.alamat=e.target.value.trim();showAddr();saveCfg()};
+$('al').onchange=e=>saveSet({alamat:e.target.value.trim()});
 $('vd').onchange=e=>{vd=e.target.value||TODAY;render()};
 $('vm').onchange=e=>{vm=e.target.value||TODAY.slice(0,7);render()};
-$('zn').onchange=e=>{S.nisab=Math.max(0,Number(e.target.value)||0);render();saveCfg()};
-$('so').onchange=e=>{S.saldoAwal=Math.max(0,Number(e.target.value)||0);render();saveCfg()};
-
+$('zn').onchange=e=>saveSet({nisab:Math.max(0,Number(e.target.value)||0)});
+$('so').onchange=e=>saveSet({saldoAwal:Math.max(0,Number(e.target.value)||0)});
 $('add').onclick=async()=>{
   const amt=Number($('fa').value),d=$('fd').value;let desc=$('fk').value.trim();
   const prod=$('prow').classList.contains('hide')?'':$('fp').value;
   if(prod)desc=desc?prod+' · '+desc:prod;
   if(!d||!desc||!(amt>0)){$('msg').textContent='Lengkapi tanggal, produk atau keterangan, dan jumlah (lebih dari 0).';return}
-  $('msg').textContent='';$('add').disabled=true;$('add').textContent='Menyimpan...';
-  busy=true;
-  await sb('kas_transaksi','POST',[{tanggal:d,jenis:$('ft').value,kategori:$('fc').value,produk:prod,keterangan:desc,jumlah:amt}]);
-  busy=false;
+  if(!sb){$('msg').textContent='Cloud belum terhubung, data belum bisa disimpan.';return}
+  $('msg').textContent='';
+  $('add').disabled=true;
+  const {error}=await sb.from('kas_transaksi').insert({tanggal:d,tipe:$('ft').value,kategori:$('fc').value,keterangan:desc,jumlah:Math.round(amt),produk:prod||null});
+  $('add').disabled=false;
+  if(error){$('msg').textContent='Gagal menyimpan: '+error.message;return}
   $('fk').value='';$('fa').value='';fillProd();
   vd=d;vm=d.slice(0,7);$('vd').value=vd;$('vm').value=vm;
-  $('add').disabled=false;$('add').textContent='Tambah';
-  await syncCloud();
+  loadAll();
 };
-
 $('tb').onclick=async e=>{
-  const id=e.target.dataset.del;if(!id)return;
-  busy=true;
-  await sb('kas_transaksi?id=eq.'+id,'DELETE');
-  busy=false;
-  await syncCloud();
+  const id=e.target.dataset.del;if(!id||!sb)return;
+  const {error}=await sb.from('kas_transaksi').delete().eq('id',id);
+  if(error){setCloud('Gagal menghapus: '+error.message,'err');return}
+  loadAll();
 };
-
 const conf=v=>{['cf','yes','no'].forEach(i=>$(i).classList.toggle('hide',!v));$('clr').classList.toggle('hide',v);$('smp').classList.toggle('hide',v)};
 $('clr').onclick=()=>conf(true);$('no').onclick=()=>conf(false);
 $('yes').onclick=async()=>{
-  busy=true;
-  await sb('kas_transaksi?id=gt.0','DELETE');
-  busy=false;conf(false);
-  await syncCloud();
+  conf(false);if(!sb)return;
+  const {error}=await sb.from('kas_transaksi').delete().gte('id',0);
+  if(error){setCloud('Gagal menghapus: '+error.message,'err');return}
+  loadAll();
 };
-
 $('smp').onclick=async()=>{
-  $('smp').disabled=true;$('smp').textContent='Memuat...';
-  busy=true;
-  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),last=now.getDate(),rows=[];
-  const add=(d,jenis,kategori,keterangan,jumlah)=>rows.push({tanggal:iso(new Date(y,m,d)),jenis,kategori,produk:'',keterangan,jumlah});
-  for(let d=1;d<=last;d++){
-    add(d,'in','Sayur','Penjualan harian',900000+((d*137)%7)*85000);
-    add(d,'out','Pembelian Barang (HPP)','Belanja sayur di pasar induk',520000+((d*91)%5)*40000);
-    add(d,'out','Transport','Ongkos angkut',25000);
-    if(d%2===0)add(d,'out','Kemasan (plastik, karung)','Plastik & karung',30000);
-    if(d%4===0)add(d,'in','Bumbu','Penjualan bumbu & telur',150000);
-    if(d===1)add(d,'out','Sewa Tempat','Sewa lapak bulanan',1500000);
-    if(d===3)add(d,'out','Listrik & Air','Tagihan listrik & air',250000);
-    if(d===5)add(d,'out','Gaji Karyawan','Gaji karyawan',300000);
-  }
-  await sb('kas_transaksi','POST',rows);
-  busy=false;$('smp').disabled=false;$('smp').textContent='Muat data contoh';
-  await syncCloud();
+  if(!sb)return;
+  setCloud('Memuat data contoh...');
+  let r=await sb.from('kas_transaksi').delete().gte('id',0);
+  if(!r.error)r=await sb.from('kas_transaksi').insert(seedRows());
+  if(r.error){setCloud('Gagal: '+r.error.message,'err');return}
+  await saveSet({saldoAwal:2000000});
+  loadAll();
 };
 
 $('fd').value=TODAY;$('vd').value=vd;$('vm').value=vm;$('so').value=S.saldoAwal;$('zn').value=S.nisab;
 fillCat();fillProd();$('al').value=S.alamat||'';showAddr();render();
-syncCloud();
-setInterval(syncCloud,4000);
+if(initCloud()){listen();loadAll()}
+
 </script>
 </body>
 </html>
