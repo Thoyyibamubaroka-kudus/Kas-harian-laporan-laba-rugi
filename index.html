@@ -1,425 +1,310 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>THOYYIBA MUBAROKA · Dashboard Kas Harian & Laba Rugi</title>
+<title>Dashboard THOYYIBA MUBAROKA</title>
 <link rel="icon" href="logo.png.jpeg" type="image/jpeg">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
-:root {
-  --bg: #F3F6F2; --surface: #FFFFFF; --surface2: #E8EFE7; --fg: #18231B; --muted: #586B5E;
-  --line: #D4DFD3; --accent: #1E6B43; --accent-fg: #FFFFFF; --good: #1E6B43; --good-bg: #DDF0E4;
-  --warn: #9A5208; --warn-bg: #FBEED6; --bad: #B3261E; --bad-bg: #FBE3E0;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--fg); font-family: 'Inter', sans-serif; font-size: 14.5px; line-height: 1.5; padding: 20px 16px 48px; }
-.wrap { max-width: 1120px; margin: 0 auto; }
-.brand { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-bottom: 16px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
-.brand-left { display: flex; align-items: center; gap: 14px; }
-.brand img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--surface2); flex: 0 0 auto; }
-.brand-name { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; margin: 0; line-height: 1.15; }
-.brand-sub { color: var(--muted); font-size: 0.85rem; margin: 2px 0 0; }
-.sync-badge { font-size: 0.78rem; font-weight: 600; padding: 6px 12px; border-radius: 99px; background: var(--good-bg); color: var(--good); }
-.sync-badge.off { background: var(--warn-bg); color: var(--warn); }
-.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
-@media (max-width: 820px) { .stats { grid-template-columns: repeat(2, 1fr); } }
-.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.stat .k { font-size: 0.72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-.stat .v { font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
-.tabs { display: flex; gap: 8px; margin-bottom: 16px; }
-.tab { cursor: pointer; font: inherit; font-weight: 600; padding: 9px 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); }
-.tab.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
-h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.1rem; margin: 0 0 14px; }
-.form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-@media (max-width: 720px) { .form-grid { grid-template-columns: 1fr; } }
-.field label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
-input, select, button { font: inherit; color: var(--fg); }
-input, select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-button { cursor: pointer; font-weight: 600; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); padding: 9px 14px; }
-button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-button.danger { background: var(--bad-bg); color: var(--bad); border-color: #F3C6C3; }
-button.icon { padding: 4px 9px; border: 0; background: transparent; color: var(--muted); font-size: 1.1rem; }
-.day-boxes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0; }
-@media (max-width: 720px) { .day-boxes { grid-template-columns: repeat(2, 1fr); } }
-.dbox { background: var(--bg); padding: 10px 12px; border-radius: 8px; }
-.dbox .k { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-.dbox .v { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; margin-top: 2px; font-variant-numeric: tabular-nums; }
-.tbl { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-th, td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
-th { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; }
-td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
-.lr-row { display: flex; justify-content: space-between; padding: 9px 0; border-bottom: 1px solid var(--line); }
-.lr-row.total { font-weight: 700; font-size: 1.05rem; border-top: 2px solid var(--line); border-bottom: 0; padding-top: 12px; }
-.note-box { background: var(--bg); border-radius: 8px; padding: 12px 14px; font-size: 0.82rem; color: var(--muted); margin-top: 14px; }
-.chart-wrap { display: flex; align-items: flex-end; gap: 10px; height: 170px; padding: 14px 6px 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
-.bar-grp { display: flex; flex-direction: column; align-items: center; min-width: 48px; gap: 4px; }
-.bars { display: flex; align-items: flex-end; gap: 3px; height: 120px; }
-.bar { width: 14px; border-radius: 4px 4px 0 0; min-height: 2px; }
-.bar.in { background: var(--good); }
-.bar.out { background: var(--bad); }
-.bar-lbl { font-size: 0.7rem; color: var(--muted); }
-.legend { display: flex; gap: 14px; font-size: 0.8rem; color: var(--muted); margin-top: 10px; align-items: center; }
-.legend span { display: inline-flex; align-items: center; gap: 5px; }
-.confirm-bar { background: var(--bad-bg); border: 1px solid #F3C6C3; border-radius: 8px; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.footer-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
-[hidden] { display: none !important; }
+:root{--bg:#f4f7f2;--card:#fff;--text:#1d2b1f;--muted:#66756a;--line:#dfe7dc;--green:#1f8a4c;--red:#c9402f;--accent:#2e7d32;--soft:#eaf4e8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a14;--card:#1b251e;--text:#e8f0e9;--muted:#93a597;--line:#2b392f;--green:#4cc27d;--red:#ff7a68;--accent:#5fcf86;--soft:#223328;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:16px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:1.35rem;margin:0}h1 small{display:block;font-size:.8rem;font-weight:400;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:14px}
+.kpi span{font-size:.78rem;color:var(--muted)}.kpi b{display:block;font-size:1.25rem;margin-top:2px}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}
+label{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:3px;flex:1;min-width:130px}
+input,select{padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;width:100%}
+.btn{padding:10px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn.sm{padding:4px 9px;font-size:.78rem}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em}
+td.n,th.n{text-align:right}
+.sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:12px}
+.sum div{background:var(--soft);border-radius:8px;padding:8px 10px;font-size:.8rem;color:var(--muted)}.sum b{display:block;font-size:1rem;color:var(--text)}
+.lr td.h{font-weight:700;background:var(--soft)}.lr td.i{padding-left:24px}.lr tr.t td{font-weight:700;border-top:2px solid var(--line)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:150px;min-width:560px;padding-top:6px}
+.chart div.d{flex:1;display:flex;align-items:flex-end;gap:1px;height:100%}
+.chart i{flex:1;display:block;border-radius:2px 2px 0 0;min-height:1px}
+.chart i.a{background:var(--green)}.chart i.b{background:var(--red)}
+.lg{font-size:.78rem;color:var(--muted);margin:6px 0 0}
+.msg{font-size:.82rem;color:var(--red);min-height:1.2em;margin:0 0 8px}
+.note{font-size:.78rem;color:var(--muted);margin-top:10px}
+h2{font-size:1rem;margin:0 0 10px}
+.hide{display:none}
+.brand{display:flex;align-items:center;gap:12px}.brand img{border-radius:50%;flex:none;object-fit:cover}
+.muted{color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="brand">
-    <div class="brand-left">
-      <img src="logo.png.jpeg" alt="Logo Thoyyiba Mubaroka" onerror="this.style.display='none'">
-      <div>
-        <p class="brand-name">THOYYIBA MUBAROKA</p>
-        <p class="brand-sub">Toko Sayur · Dashboard Kas Harian & Laba Rugi</p>
-        <p class="brand-sub" id="addrDisplay">Jl. Pelajar Kacurejo, Banget, Kec. Kaliwungu, Kabupaten Kudus, Jawa Tengah</p>
-      </div>
-    </div>
-    <div id="syncStatus" class="sync-badge off">Menghubungkan Cloud...</div>
-  </header>
+<header>
+<div class="brand"><img src="logo.png.jpeg" alt="Logo Thoyyiba Mubaroka" width="56" height="56" onerror="this.style.display='none'"><h1>THOYYIBA MUBAROKA<small>Toko Sayur · Dashboard Kas Harian &amp; Laba Rugi</small><small id="addr"></small></h1></div>
+<div id="today" class="note"></div>
+</header>
 
-  <div class="stats">
-    <div class="stat"><div class="k">Saldo kas saat ini</div><div class="v" id="stSaldo">Rp 0</div></div>
-    <div class="stat"><div class="k">Kas masuk</div><div class="v" style="color:var(--good)" id="stMasuk">Rp 0</div></div>
-    <div class="stat"><div class="k">Kas keluar</div><div class="v" style="color:var(--bad)" id="stKeluar">Rp 0</div></div>
-    <div class="stat"><div class="k">Laba bersih bulan ini</div><div class="v" id="stLaba">Rp 0</div></div>
-  </div>
-
-  <div class="tabs">
-    <button type="button" class="tab active" data-tab="kas">Kas Harian</button>
-    <button type="button" class="tab" data-tab="lr">Laporan Laba Rugi</button>
-  </div>
-
-  <div id="viewKas">
-    <div class="panel">
-      <h2>Catat transaksi</h2>
-      <form id="txForm">
-        <div class="form-grid">
-          <div class="field"><label>Tanggal</label><input type="date" id="fTgl" required></div>
-          <div class="field"><label>Jenis</label>
-            <select id="fJenis">
-              <option value="masuk">Kas masuk</option>
-              <option value="keluar">Kas keluar</option>
-            </select>
-          </div>
-          <div class="field"><label>Kategori</label>
-            <select id="fKat">
-              <option value="Penjualan sayur">Penjualan sayur</option>
-              <option value="Pembelian barang (HPP)">Pembelian barang (HPP)</option>
-              <option value="Biaya operasional">Biaya operasional</option>
-              <option value="Lainnya">Lainnya</option>
-            </select>
-          </div>
-          <div class="field"><label>Jenis produk</label>
-            <select id="fProd">
-              <option value="">(Kosong / Umum)</option>
-              <option value="Kol">Kol</option>
-              <option value="Wortel">Wortel</option>
-              <option value="Tomat">Tomat</option>
-              <option value="Bayam">Bayam</option>
-              <option value="Kentang">Kentang</option>
-              <option value="Cabai rawit">Cabai rawit</option>
-              <option value="Bawang merah">Bawang merah</option>
-              <option value="Buncis">Buncis</option>
-            </select>
-          </div>
-          <div class="field"><label>Keterangan tambahan (boleh kosong jika pilih produk)</label><input type="text" id="fKet" placeholder="Contoh: Jual eceran pagi"></div>
-          <div class="field"><label>Jumlah (Rp)</label><input type="number" id="fJml" min="1" required placeholder="0"></div>
-        </div>
-        <div style="margin-top:14px;">
-          <button type="submit" class="primary" id="btnAdd">Tambah</button>
-        </div>
-      </form>
-    </div>
-
-    <div class="panel">
-      <div class="form-grid">
-        <div class="field"><label>Saldo awal kas toko (Rp)</label><input type="number" id="setSaldo" value="0"></div>
-        <div class="field"><label>Nama jalan / alamat toko</label><input type="text" id="setAddr" value="Jl. Pelajar Kacurejo, Banget, Kec. Kaliwungu, Kabupaten Kudus, Jawa Tengah"></div>
-        <div class="field"><label>Lihat tanggal</label><input type="date" id="viewDate"></div>
-      </div>
-
-      <div class="day-boxes">
-        <div class="dbox"><div class="k">Saldo awal hari</div><div class="v" id="dAwal">Rp 0</div></div>
-        <div class="dbox"><div class="k">Kas masuk</div><div class="v" style="color:var(--good)" id="dMasuk">Rp 0</div></div>
-        <div class="dbox"><div class="k">Kas keluar</div><div class="v" style="color:var(--bad)" id="dKeluar">Rp 0</div></div>
-        <div class="dbox"><div class="k">Saldo akhir hari</div><div class="v" id="dAkhir">Rp 0</div></div>
-      </div>
-
-      <div class="tbl">
-        <table>
-          <thead><tr><th>Keterangan</th><th>Kategori</th><th class="num">Masuk</th><th class="num">Keluar</th><th></th></tr></thead>
-          <tbody id="txBody"></tbody>
-        </table>
-      </div>
-
-      <div class="footer-actions">
-        <button type="button" class="danger" id="btnAskClear">Kosongkan data</button>
-        <button type="button" id="btnSample">Muat data contoh</button>
-      </div>
-      <div class="confirm-bar" id="confirmClear" hidden>
-        <span style="color:var(--bad);font-weight:600;">Hapus semua data transaksi?</span>
-        <div style="display:flex;gap:8px;">
-          <button type="button" class="danger" id="btnYesClear">Ya, hapus</button>
-          <button type="button" id="btnNoClear">Batal</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div id="viewLr" hidden>
-    <div class="panel">
-      <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
-        <div class="field"><label>Bulan</label><input type="month" id="lrMonth"></div>
-        <div class="field"><label>Nisab zakat per bulan (Rp)</label><input type="number" id="setNisab" value="7140498"></div>
-      </div>
-
-      <h2 style="margin-top:18px;">Laporan laba rugi</h2>
-      <div class="lr-row"><span>Pendapatan (Penjualan sayur & masuk lainnya)</span><strong style="color:var(--good)" id="lrPendapatan">Rp 0</strong></div>
-      <div class="lr-row"><span>Harga Pokok Penjualan (Pembelian barang / HPP)</span><strong style="color:var(--bad)" id="lrHpp">Rp 0</strong></div>
-      <div class="lr-row"><span>Laba Kotor</span><strong id="lrKotor">Rp 0</strong></div>
-      <div class="lr-row"><span>Biaya Operasional & Keluar Lainnya</span><strong style="color:var(--bad)" id="lrOps">Rp 0</strong></div>
-      <div class="lr-row total"><span>Laba Bersih Bulan Terpilih</span><span id="lrBersih">Rp 0</span></div>
-      <div class="lr-row"><span>Estimasi Zakat Usaha (2,5% jika mencapai nisab)</span><strong style="color:var(--accent)" id="lrZakat">Rp 0</strong></div>
-
-      <div class="note-box">
-        <p style="margin:0 0 6px;">Pembelian barang dianggap HPP saat dibayar, tanpa penyesuaian stok sisa.</p>
-        <p style="margin:0;">Zakat dihitung sebagai zakat penghasilan/jasa usaha: 2,5% dari laba bersih bulan terpilih, jika laba bersih mencapai nisab per bulan. Nilai awal nisab mengikuti ketetapan BAZNAS 2026 (setara 85 gram emas).</p>
-      </div>
-    </div>
-
-    <div class="panel">
-      <h2>Kas masuk vs keluar per hari</h2>
-      <div class="chart-wrap" id="chartWrap"></div>
-      <div class="legend">
-        <span><b style="color:var(--good)">■</b> Masuk</span>
-        <span><b style="color:var(--bad)">■</b> Keluar</span>
-      </div>
-    </div>
-  </div>
+<div class="kpis">
+<div class="card kpi"><span>Saldo kas saat ini</span><b id="k1"></b></div>
+<div class="card kpi"><span id="k2l">Kas masuk</span><b id="k2" class="pos"></b></div>
+<div class="card kpi"><span id="k3l">Kas keluar</span><b id="k3" class="neg"></b></div>
+<div class="card kpi"><span id="k4l">Laba bersih bulan ini</span><b id="k4"></b></div>
 </div>
 
+<div class="tabs"><button id="t1" class="on">Kas Harian</button><button id="t2">Laba Rugi</button></div>
+
+<section id="p1">
+<div class="card" style="margin-bottom:12px">
+<h2>Catat transaksi</h2>
+<div class="row">
+<label>Tanggal<input type="date" id="fd"></label>
+<label>Jenis<select id="ft"><option value="in">Kas masuk</option><option value="out">Kas keluar</option></select></label>
+<label>Kategori<select id="fc"></select></label>
+</div>
+<div class="row" id="prow"><label style="flex:2">Jenis produk<select id="fp"></select></label></div>
+<div class="row">
+<label style="flex:2">Keterangan tambahan (boleh kosong jika pilih produk)<input id="fk" placeholder="mis. Pembeli Bu Siti"></label>
+<label>Jumlah (Rp)<input type="number" id="fa" min="0" inputmode="numeric" placeholder="0"></label>
+<button class="btn" id="add">Tambah</button>
+</div>
+<p class="msg" id="msg"></p>
+<div class="row" style="margin-bottom:0"><label style="max-width:260px">Saldo awal kas toko (Rp)<input type="number" id="so" min="0" inputmode="numeric"></label><label style="max-width:420px">Nama jalan / alamat toko<input id="al" placeholder="mis. Jl. ... No. ..."></label></div>
+</div>
+
+<div class="card">
+<div class="row" style="margin-bottom:8px"><label style="max-width:200px">Lihat tanggal<input type="date" id="vd"></label></div>
+<div class="sum">
+<div>Saldo awal hari<b id="s1"></b></div><div>Kas masuk<b id="s2" class="pos"></b></div>
+<div>Kas keluar<b id="s3" class="neg"></b></div><div>Saldo akhir hari<b id="s4"></b></div>
+</div>
+<div class="scroll"><table><thead><tr><th>Keterangan</th><th>Kategori</th><th class="n">Masuk</th><th class="n">Keluar</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+</section>
+
+<section id="p2" class="hide">
+<div class="card" style="margin-bottom:12px">
+<div class="row" style="margin-bottom:0"><label style="max-width:200px">Bulan<input type="month" id="vm"></label><label style="max-width:260px">Nisab zakat per bulan (Rp)<input type="number" id="zn" min="0" inputmode="numeric"></label></div>
+</div>
+<div class="card" style="margin-bottom:12px">
+<h2>Laporan laba rugi</h2>
+<div class="scroll"><table class="lr"><tbody id="lr"></tbody></table></div>
+<p class="note">Pembelian barang dianggap HPP saat dibayar, tanpa penyesuaian stok sisa.</p>
+<p class="note">Zakat dihitung sebagai zakat penghasilan/jasa usaha: 2,5% dari laba bersih bulan terpilih, jika laba bersih mencapai nisab per bulan. Nilai awal nisab mengikuti ketetapan BAZNAS 2026 (setara 85 gram emas).</p>
+</div>
+<div class="card">
+<h2>Kas masuk vs keluar per hari</h2>
+<div class="scroll"><div class="chart" id="ch"></div></div>
+<p class="lg"><span class="pos">■</span> Masuk &nbsp; <span class="neg">■</span> Keluar</p>
+</div>
+</section>
+
+<div class="row" style="margin-top:14px;justify-content:flex-end;align-items:center">
+<span id="cf" class="note hide">Hapus semua data transaksi?</span>
+<button class="btn ghost sm" id="clr">Kosongkan data</button>
+<button class="btn ghost sm hide" id="yes">Ya, hapus</button>
+<button class="btn ghost sm hide" id="no">Batal</button>
+<button class="btn ghost sm" id="smp">Muat data contoh</button>
+</div>
+</div>
 <script>
-(async function () {
-  const SB_URL = 'https://jcgmuqnvtyevhupafyra.supabase.co';
-  const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpjZ211cW52dHlldmh1cGFmeXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjIxNjYsImV4cCI6MjExMjE5ODE2Nn0.Y0oEMMesvw1tOGdOZpWUcDpW10YbeNciRlEeKMYG950';
-  const HEADERS = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+const SB_URL = 'https://supabase.co';
+const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpjZ211cW52dHlldmh1cGFmeXJhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2MjIxNjYsImV4cCI6MjExMjE5ODE2Nn0.Y0oEMMesvw1tOGdOZpWUcDpW10YbeNciRlEeKMYG950';
+const HDR = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
 
-  const $ = id => document.getElementById(id);
-  const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const rp = n => (n < 0 ? '-' : '') + 'Rp ' + new Intl.NumberFormat('id-ID', { maximumFractionDigits: 0 }).format(Math.abs(n || 0));
-  const todayStr = () => new Date().toISOString().slice(0, 10);
+const IN=['Sayur','Lalapan','Cabai','Bawang','Bumbu','Buah dan Lauk','Lainnya'];
+const PR={
+'Sayur':['Wortel Berastagi','Kubis','Kembang Kol','Brokoli','Sawi Putih','Pakcoy','Buncis','Kecambah','Kangkung Cabut','Kacang Panjang','Terong Ungu','Kentang Besar','Onclang','Seledri','Sawi Hijau','Tomat Hijau','Tomat Sayur','Tomat Buah','Jamur Tiram','Labu Hijau','Kubis Ungu','Wortel Lokal','Gambas','Kangkung Potong','Labu Siyem'],
+'Lalapan':['Selada Tanah','Selada Air (Jukut)','Selada Hidro','Daun Mint (50 gr)','Timun Acara','Timun Baby','Kecombrang','Ceciwis','Daun Pisang','Sayur Pakis','Terong Ijo','Terong Lalap','Bayem','Kangkung','Pare','Gambas','Labu Kuning'],
+'Cabai':['Cabe Rawit Merah','Cabe Rawit Putih','Cabe Rawit Hijau','Lompong Merah','Lompong Hijau','Keriting Merah','Keriting Hijau','Paprika Merah'],
+'Bawang':['Bawang Merah Besar','Bawang Putih Besar','Bawang Merah Kupas Besar','Bawang Putih Kupas','Bawang Bombay'],
+'Bumbu':['Laos','Jahe','Kencur','Serai','Daun Jeruk','Daun So','Kunyit','Temu Kunci','Lada Utuh','Ketumbar Utuh','Kemiri Utuh','Biji Pala','Jinten'],
+'Buah dan Lauk':['Telur Ayam Negeri','Ikan Lele','Jeruk Lokal','Pisang Sobo Pipit']};
+const OUT=['Pembelian Barang (HPP)','Gaji Karyawan','Sewa Tempat','Listrik & Air','Transport','Kemasan (plastik, karung)','Lain-lain'];
 
-  let txs = [], cfg = { saldo_awal: 0, alamat: 'Jl. Pelajar Kacurejo, Banget, Kec. Kaliwungu, Kabupaten Kudus, Jawa Tengah', nisab: 7140498 }, isMutating = false, cfgTimer = null;
+const $=id=>document.getElementById(id);
+const rp=n=>(n<0?'-':'')+'Rp '+Math.abs(Math.round(n)).toLocaleString('id-ID');
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(new Date());
+const fmtD=s=>new Date(s+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
-  $('fTgl').value = todayStr();
-  $('viewDate').value = todayStr();
-  $('lrMonth').value = todayStr().slice(0, 7);
+let S={saldoAwal:2000000,alamat:'Jl. Pelajar, Kacurejo, Banget, Kecamatan Kaliwungu, Kabupaten Kudus, Jawa Tengah 59332',nisab:7640144,tx:[]};
+let vd=TODAY,vm=TODAY.slice(0,7),busy=false;
 
-  async function api(path, method = 'GET', body = null) {
-    const opts = { method, headers: HEADERS, cache: 'no-store' };
-    if (body) opts.body = JSON.stringify(body);
-    const res = await fetch(SB_URL + '/rest/v1/' + path, opts);
-    if (!res.ok) throw new Error(await res.text());
-    return method === 'DELETE' ? [] : await res.json();
-  }
+async function sb(path,method='GET',body=null){
+  const o={method,headers:HDR,cache:'no-store'};
+  if(body)o.body=JSON.stringify(body);
+  const r=await fetch(SB_URL+'/rest/v1/'+path,o);
+  if(!r.ok)throw new Error(await r.text());
+  return method==='DELETE'?[]:await r.json();
+}
 
-  async function syncCloud() {
-    if (isMutating) return;
-    try {
-      const [rows, settings] = await Promise.all([
-        api('kas_transaksi?select=*&order=id.desc'),
-        api('kas_pengaturan?id=eq.1&select=*')
-      ]);
-      txs = rows || [];
-      if (settings && settings.length) {
-        cfg = settings[0];
-        if (document.activeElement !== $('setSaldo')) $('setSaldo').value = cfg.saldo_awal || 0;
-        if (document.activeElement !== $('setAddr')) $('setAddr').value = cfg.alamat || '';
-        if (document.activeElement !== $('setNisab')) $('setNisab').value = cfg.nisab || 7140498;
-        $('addrDisplay').textContent = cfg.alamat || '';
-      }
-      $('syncStatus').textContent = '● Cloud Aktif (Sinkron)';
-      $('syncStatus').className = 'sync-badge';
-      render();
-    } catch (e) {
-      $('syncStatus').textContent = 'Menghubungkan Cloud...';
-      $('syncStatus').className = 'sync-badge off';
-    }
-  }
-
-  function render() {
-    const awalToko = Number(cfg.saldo_awal || 0);
-    const curMonth = $('lrMonth').value || todayStr().slice(0, 7);
-    const vDate = $('viewDate').value || todayStr();
-
-    let totMasukAll = 0, totKeluarAll = 0;
-    let blnMasuk = 0, blnKeluar = 0, blnHpp = 0, blnOps = 0;
-    let beforeDayNet = 0, dayMasuk = 0, dayKeluar = 0;
-
-    txs.forEach(t => {
-      const amt = Number(t.jumlah || 0);
-      const isIn = t.jenis === 'masuk';
-      if (isIn) totMasukAll += amt; else totKeluarAll += amt;
-
-      if ((t.tanggal || '').startsWith(curMonth)) {
-        if (isIn) blnMasuk += amt;
-        else {
-          blnKeluar += amt;
-          if ((t.kategori || '').toLowerCase().includes('hpp') || (t.kategori || '').toLowerCase().includes('pembelian')) blnHpp += amt;
-          else blnOps += amt;
-        }
-      }
-
-      if (t.tanggal < vDate) {
-        beforeDayNet += isIn ? amt : -amt;
-      } else if (t.tanggal === vDate) {
-        if (isIn) dayMasuk += amt; else dayKeluar += amt;
-      }
-    });
-
-    const saldoSekarang = awalToko + totMasukAll - totKeluarAll;
-    const labaBulan = blnMasuk - blnKeluar;
-
-    $('stSaldo').textContent = rp(saldoSekarang);
-    $('stMasuk').textContent = rp(blnMasuk);
-    $('stKeluar').textContent = rp(blnKeluar);
-    $('stLaba').textContent = rp(labaBulan);
-    $('stLaba').style.color = labaBulan >= 0 ? 'var(--good)' : 'var(--bad)';
-
-    const dAwal = awalToko + beforeDayNet;
-    $('dAwal').textContent = rp(dAwal);
-    $('dMasuk').textContent = rp(dayMasuk);
-    $('dKeluar').textContent = rp(dayKeluar);
-    $('dAkhir').textContent = rp(dAwal + dayMasuk - dayKeluar);
-
-    const dayRows = txs.filter(t => t.tanggal === vDate);
-    $('txBody').innerHTML = dayRows.length ? dayRows.map(t => {
-      const label = [t.produk, t.keterangan].filter(Boolean).join(' · ') || '-';
-      const isIn = t.jenis === 'masuk';
-      return `<tr>
-        <td>${esc(label)}</td>
-        <td>${esc(t.kategori || '-')}</td>
-        <td class="num" style="color:var(--good)">${isIn ? rp(t.jumlah) : '-'}</td>
-        <td class="num" style="color:var(--bad)">${!isIn ? rp(t.jumlah) : '-'}</td>
-        <td style="text-align:right"><button type="button" class="icon" data-del="${t.id}">×</button></td>
-      </tr>`;
-    }).join('') : '<tr><td colspan="5" style="color:var(--muted);text-align:center;">Belum ada transaksi pada tanggal ini.</td></tr>';
-
-    $('txBody').querySelectorAll('[data-del]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        isMutating = true;
-        await api(`kas_transaksi?id=eq.${btn.dataset.del}`, 'DELETE');
-        isMutating = false;
-        await syncCloud();
-      });
-    });
-
-    const labaKotor = blnMasuk - blnHpp;
-    const nisab = Number(cfg.nisab || 7140498);
-    const zakat = labaBulan >= nisab ? labaBulan * 0.025 : 0;
-
-    $('lrPendapatan').textContent = rp(blnMasuk);
-    $('lrHpp').textContent = rp(blnHpp);
-    $('lrKotor').textContent = rp(labaKotor);
-    $('lrOps').textContent = rp(blnOps);
-    $('lrBersih').textContent = rp(labaBulan);
-    $('lrBersih').style.color = labaBulan >= 0 ? 'var(--good)' : 'var(--bad)';
-    $('lrZakat').textContent = rp(zakat);
-
-    const byDay = {};
-    txs.filter(t => (t.tanggal || '').startsWith(curMonth)).forEach(t => {
-      if (!byDay[t.tanggal]) byDay[t.tanggal] = { in: 0, out: 0 };
-      if (t.jenis === 'masuk') byDay[t.tanggal].in += Number(t.jumlah || 0);
-      else byDay[t.tanggal].out += Number(t.jumlah || 0);
-    });
-    const days = Object.keys(byDay).sort();
-    const maxVal = Math.max(1, ...days.map(d => Math.max(byDay[d].in, byDay[d].out)));
-    $('chartWrap').innerHTML = days.length ? days.map(d => {
-      const hIn = Math.round((byDay[d].in / maxVal) * 115);
-      const hOut = Math.round((byDay[d].out / maxVal) * 115);
-      return `<div class="bar-grp" title="${d}: Masuk ${rp(byDay[d].in)} | Keluar ${rp(byDay[d].out)}">
-        <div class="bars"><div class="bar in" style="height:${hIn}px"></div><div class="bar out" style="height:${hOut}px"></div></div>
-        <div class="bar-lbl">${d.slice(8, 10)}/${d.slice(5, 7)}</div>
-      </div>`;
-    }).join('') : '<p style="color:var(--muted);margin:auto;">Belum ada data grafik bulan ini.</p>';
-  }
-
-  $('txForm').addEventListener('submit', async e => {
-    e.preventDefault();
-    const prod = $('fProd').value;
-    const ket = $('fKet').value.trim();
-    if (!prod && !ket) return alert('Pilih jenis produk atau isi keterangan tambahan.');
-    $('btnAdd').disabled = true; $('btnAdd').textContent = 'Menyimpan...';
-    isMutating = true;
-    await api('kas_transaksi', 'POST', [{
-      tanggal: $('fTgl').value,
-      jenis: $('fJenis').value,
-      kategori: $('fKat').value,
-      produk: prod,
-      keterangan: ket,
-      jumlah: Number($('fJml').value)
-    }]);
-    $('fKet').value = ''; $('fJml').value = '';
-    $('btnAdd').disabled = false; $('btnAdd').textContent = 'Tambah';
-    isMutating = false;
-    await syncCloud();
-  });
-
-  function saveSettings() {
-    cfg.saldo_awal = Number($('setSaldo').value || 0);
-    cfg.alamat = $('setAddr').value;
-    cfg.nisab = Number($('setNisab').value || 7140498);
-    $('addrDisplay').textContent = cfg.alamat;
-    render();
-    clearTimeout(cfgTimer);
-    cfgTimer = setTimeout(async () => {
-      isMutating = true;
-      await api('kas_pengaturan?id=eq.1', 'PATCH', { saldo_awal: cfg.saldo_awal, alamat: cfg.alamat, nisab: cfg.nisab });
-      isMutating = false;
-    }, 600);
-  }
-  ['setSaldo', 'setAddr', 'setNisab'].forEach(id => $(id).addEventListener('input', saveSettings));
-  ['viewDate', 'lrMonth'].forEach(id => $(id).addEventListener('change', render));
-
-  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
-    document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
-    t.classList.add('active');
-    const isKas = t.dataset.tab === 'kas';
-    $('viewKas').hidden = !isKas;
-    $('viewLr').hidden = isKas;
-  }));
-
-  $('btnAskClear').addEventListener('click', () => $('confirmClear').hidden = false);
-  $('btnNoClear').addEventListener('click', () => $('confirmClear').hidden = true);
-  $('btnYesClear').addEventListener('click', async () => {
-    $('confirmClear').hidden = true;
-    isMutating = true;
-    await api('kas_transaksi?id=gt.0', 'DELETE');
-    isMutating = false;
-    await syncCloud();
-  });
-
-  $('btnSample').addEventListener('click', async () => {
-    const tgl = $('viewDate').value || todayStr();
-    isMutating = true;
-    await api('kas_transaksi', 'POST', [
-      { tanggal: tgl, jenis: 'masuk', kategori: 'Penjualan sayur', produk: 'Cabai rawit', keterangan: 'Penjualan pagi', jumlah: 350000 },
-      { tanggal: tgl, jenis: 'masuk', kategori: 'Penjualan sayur', produk: 'Tomat', keterangan: 'Pelanggan warung', jumlah: 220000 },
-      { tanggal: tgl, jenis: 'keluar', kategori: 'Pembelian barang (HPP)', produk: 'Kol', keterangan: 'Kulakan pasar', jumlah: 180000 },
-      { tanggal: tgl, jenis: 'keluar', kategori: 'Biaya operasional', produk: '', keterangan: 'Plastik kemasan & bensin', jumlah: 35000 }
+async function syncCloud(){
+  if(busy)return;
+  try{
+    const [cfg,rows]=await Promise.all([
+      sb('kas_pengaturan?id=eq.1'),
+      sb('kas_transaksi?select=*&order=id.asc')
     ]);
-    isMutating = false;
-    await syncCloud();
-  });
+    if(cfg&&cfg[0]){
+      S.saldoAwal=Number(cfg[0].saldo_awal)||0;
+      S.alamat=cfg[0].alamat||'';
+      S.nisab=Number(cfg[0].nisab)||7640144;
+      if(document.activeElement!==$('so'))$('so').value=S.saldoAwal;
+      if(document.activeElement!==$('al'))$('al').value=S.alamat;
+      if(document.activeElement!==$('zn'))$('zn').value=S.nisab;
+    }
+    S.tx=(rows||[]).map(x=>({id:x.id,date:x.tanggal,type:x.jenis,cat:x.kategori,prod:x.produk||'',desc:x.keterangan,amt:Number(x.jumlah)||0}));
+    $('today').innerHTML='<span style="background:#ddf0e4;color:#1e6b43;padding:4px 10px;border-radius:99px;font-weight:600;margin-right:8px;">● Cloud Aktif</span>'+fmtD(TODAY);
+    showAddr();render();
+  }catch(e){
+    $('today').innerHTML='<span style="background:#fbeed6;color:#9a5208;padding:4px 10px;border-radius:99px;font-weight:600;margin-right:8px;">Menghubungkan Cloud...</span>'+fmtD(TODAY);
+  }
+}
 
-  syncCloud();
-  setInterval(syncCloud, 4000);
-})();
+async function saveCfg(){
+  busy=true;
+  await sb('kas_pengaturan?id=eq.1','PATCH',{saldo_awal:S.saldoAwal,alamat:S.alamat,nisab:S.nisab});
+  busy=false;
+}
+const sum=(arr,t)=>arr.filter(x=>x.type===t).reduce((a,x)=>a+x.amt,0);
+function fillCat(){const list=$('ft').value==='out'?OUT:IN;$('fc').innerHTML=list.map(c=>'<option>'+esc(c)+'</option>').join('');}
+function fillProd(){
+  const l=PR[$('fc').value]||[],inn=$('ft').value==='in';
+  $('prow').classList.toggle('hide',!inn||!l.length);
+  $('fp').innerHTML='<option value="">— pilih produk —</option>'+l.map(n=>'<option>'+esc(n)+'</option>').join('')+'<option value="">Lainnya (ketik di keterangan)</option>';
+}
+function showAddr(){$('addr').textContent=S.alamat?'📍 '+S.alamat:'📍 Alamat belum diisi'}
+
+function render(){
+  const all=S.tx;
+  const saldo=S.saldoAwal+sum(all,'in')-sum(all,'out');
+  const day=all.filter(x=>x.date===vd);
+  const before=all.filter(x=>x.date<vd);
+  const awal=S.saldoAwal+sum(before,'in')-sum(before,'out');
+  const di=sum(day,'in'),dout=sum(day,'out');
+  const mon=all.filter(x=>x.date.slice(0,7)===vm);
+  const mi=mon.filter(x=>IN.includes(x.cat)).reduce((a,x)=>a+x.amt,0);
+  const hpp=mon.filter(x=>x.cat===OUT[0]).reduce((a,x)=>a+x.amt,0);
+  const beban=mon.filter(x=>x.type==='out'&&x.cat!==OUT[0]).reduce((a,x)=>a+x.amt,0);
+  const laba=mi-hpp-beban;
+
+  $('k1').textContent=rp(saldo);$('k1').className=saldo<0?'neg':'';
+  $('k2l').textContent='Kas masuk · '+new Date(vd+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+  $('k3l').textContent='Kas keluar · '+new Date(vd+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+  $('k2').textContent=rp(di);$('k3').textContent=rp(dout);
+  $('k4l').textContent=(laba>=0?'Laba':'Rugi')+' bersih · '+new Date(vm+'-01T00:00:00').toLocaleDateString('id-ID',{month:'short',year:'numeric'});
+  $('k4').textContent=rp(laba);$('k4').className=laba<0?'neg':'pos';
+
+  $('s1').textContent=rp(awal);$('s2').textContent=rp(di);$('s3').textContent=rp(dout);$('s4').textContent=rp(awal+di-dout);
+  $('tb').innerHTML=day.length?day.map(x=>'<tr><td>'+esc(x.desc)+'</td><td>'+esc(x.cat)+'</td><td class="n pos">'+(x.type==='in'?rp(x.amt):'')+'</td><td class="n neg">'+(x.type==='out'?rp(x.amt):'')+'</td><td><button class="btn ghost sm" data-del="'+x.id+'">Hapus</button></td></tr>').join(''):'<tr><td colspan="5" style="color:var(--muted)">Belum ada transaksi pada tanggal ini.</td></tr>';
+
+  const by=(cat)=>mon.filter(x=>x.cat===cat).reduce((a,x)=>a+x.amt,0);
+  const gross=mi-hpp,pct=v=>mi?(v/mi*100).toFixed(1).replace('.',',')+'%':'-';
+  let h='<tr><td class="h" colspan="2">Pendapatan</td></tr>';
+  IN.forEach(c=>{h+='<tr><td class="i">'+esc(c)+'</td><td class="n">'+rp(by(c))+'</td></tr>';
+    const pm={};mon.filter(x=>x.cat===c&&x.prod).forEach(x=>pm[x.prod]=(pm[x.prod]||0)+x.amt);
+    Object.entries(pm).sort((a,b)=>b[1]-a[1]).forEach(([n,v])=>h+='<tr><td class="i muted" style="padding-left:44px;font-size:.85em">'+esc(n)+'</td><td class="n muted" style="font-size:.85em">'+rp(v)+'</td></tr>')});
+  h+='<tr class="t"><td>Total pendapatan</td><td class="n">'+rp(mi)+'</td></tr>';
+  h+='<tr><td class="h" colspan="2">Harga pokok penjualan</td></tr><tr><td class="i">'+esc(OUT[0])+'</td><td class="n">'+rp(hpp)+'</td></tr>';
+  h+='<tr class="t"><td>Laba kotor ('+pct(gross)+')</td><td class="n '+(gross<0?'neg':'pos')+'">'+rp(gross)+'</td></tr>';
+  h+='<tr><td class="h" colspan="2">Beban operasional</td></tr>';
+  OUT.slice(1).forEach(c=>h+='<tr><td class="i">'+esc(c)+'</td><td class="n">'+rp(by(c))+'</td></tr>');
+  h+='<tr class="t"><td>Total beban operasional</td><td class="n">'+rp(beban)+'</td></tr>';
+  h+='<tr class="t"><td>'+(laba>=0?'LABA':'RUGI')+' BERSIH ('+pct(laba)+')</td><td class="n '+(laba<0?'neg':'pos')+'">'+rp(laba)+'</td></tr>';
+  const nis=S.nisab,ok=laba>=nis&&nis>0,zk=ok?Math.floor(laba*0.025):0;
+  h+='<tr><td class="h" colspan="2">Perhitungan zakat</td></tr>';
+  h+='<tr><td class="i">Laba bersih bulan ini</td><td class="n">'+rp(laba)+'</td></tr>';
+  h+='<tr><td class="i">Nisab zakat per bulan</td><td class="n">'+rp(nis)+'</td></tr>';
+  h+='<tr><td class="i">Status</td><td class="n '+(ok?'pos':'muted')+'">'+(ok?'Memenuhi nisab':(laba<=0?'Belum memenuhi nisab (tidak ada laba)':'Belum memenuhi nisab (kurang '+rp(nis-laba)+')'))+'</td></tr>';
+  h+='<tr class="t"><td>ZAKAT YANG HARUS DIBAYAR (2,5%)</td><td class="n '+(ok?'pos':'muted')+'">'+rp(zk)+'</td></tr>';
+  $('lr').innerHTML=h;
+
+  const [yy,mm]=vm.split('-').map(Number),nd=new Date(yy,mm,0).getDate();
+  const ins=[],outs=[];
+  for(let d=1;d<=nd;d++){const ds=vm+'-'+String(d).padStart(2,'0');const dx=mon.filter(x=>x.date===ds);ins.push(sum(dx,'in'));outs.push(sum(dx,'out'));}
+  const mx=Math.max(1,...ins,...outs);
+  $('ch').innerHTML=ins.map((a,i)=>'<div class="d" title="Tgl '+(i+1)+': masuk '+rp(a)+', keluar '+rp(outs[i])+'"><i class="a" style="height:'+(a/mx*100)+'%"></i><i class="b" style="height:'+(outs[i]/mx*100)+'%"></i></div>').join('');
+}
+
+function tab(n){
+  $('p1').classList.toggle('hide',n!==1);$('p2').classList.toggle('hide',n!==2);
+  $('t1').classList.toggle('on',n===1);$('t2').classList.toggle('on',n===2);
+}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);
+$('ft').onchange=()=>{fillCat();fillProd()};$('fc').onchange=fillProd;
+$('al').onchange=e=>{S.alamat=e.target.value.trim();showAddr();saveCfg()};
+$('vd').onchange=e=>{vd=e.target.value||TODAY;render()};
+$('vm').onchange=e=>{vm=e.target.value||TODAY.slice(0,7);render()};
+$('zn').onchange=e=>{S.nisab=Math.max(0,Number(e.target.value)||0);render();saveCfg()};
+$('so').onchange=e=>{S.saldoAwal=Math.max(0,Number(e.target.value)||0);render();saveCfg()};
+
+$('add').onclick=async()=>{
+  const amt=Number($('fa').value),d=$('fd').value;let desc=$('fk').value.trim();
+  const prod=$('prow').classList.contains('hide')?'':$('fp').value;
+  if(prod)desc=desc?prod+' · '+desc:prod;
+  if(!d||!desc||!(amt>0)){$('msg').textContent='Lengkapi tanggal, produk atau keterangan, dan jumlah (lebih dari 0).';return}
+  $('msg').textContent='';$('add').disabled=true;$('add').textContent='Menyimpan...';
+  busy=true;
+  await sb('kas_transaksi','POST',[{tanggal:d,jenis:$('ft').value,kategori:$('fc').value,produk:prod,keterangan:desc,jumlah:amt}]);
+  busy=false;
+  $('fk').value='';$('fa').value='';fillProd();
+  vd=d;vm=d.slice(0,7);$('vd').value=vd;$('vm').value=vm;
+  $('add').disabled=false;$('add').textContent='Tambah';
+  await syncCloud();
+};
+
+$('tb').onclick=async e=>{
+  const id=e.target.dataset.del;if(!id)return;
+  busy=true;
+  await sb('kas_transaksi?id=eq.'+id,'DELETE');
+  busy=false;
+  await syncCloud();
+};
+
+const conf=v=>{['cf','yes','no'].forEach(i=>$(i).classList.toggle('hide',!v));$('clr').classList.toggle('hide',v);$('smp').classList.toggle('hide',v)};
+$('clr').onclick=()=>conf(true);$('no').onclick=()=>conf(false);
+$('yes').onclick=async()=>{
+  busy=true;
+  await sb('kas_transaksi?id=gt.0','DELETE');
+  busy=false;conf(false);
+  await syncCloud();
+};
+
+$('smp').onclick=async()=>{
+  $('smp').disabled=true;$('smp').textContent='Memuat...';
+  busy=true;
+  const now=new Date(),y=now.getFullYear(),m=now.getMonth(),last=now.getDate(),rows=[];
+  const add=(d,jenis,kategori,keterangan,jumlah)=>rows.push({tanggal:iso(new Date(y,m,d)),jenis,kategori,produk:'',keterangan,jumlah});
+  for(let d=1;d<=last;d++){
+    add(d,'in','Sayur','Penjualan harian',900000+((d*137)%7)*85000);
+    add(d,'out','Pembelian Barang (HPP)','Belanja sayur di pasar induk',520000+((d*91)%5)*40000);
+    add(d,'out','Transport','Ongkos angkut',25000);
+    if(d%2===0)add(d,'out','Kemasan (plastik, karung)','Plastik & karung',30000);
+    if(d%4===0)add(d,'in','Bumbu','Penjualan bumbu & telur',150000);
+    if(d===1)add(d,'out','Sewa Tempat','Sewa lapak bulanan',1500000);
+    if(d===3)add(d,'out','Listrik & Air','Tagihan listrik & air',250000);
+    if(d===5)add(d,'out','Gaji Karyawan','Gaji karyawan',300000);
+  }
+  await sb('kas_transaksi','POST',rows);
+  busy=false;$('smp').disabled=false;$('smp').textContent='Muat data contoh';
+  await syncCloud();
+};
+
+$('fd').value=TODAY;$('vd').value=vd;$('vm').value=vm;$('so').value=S.saldoAwal;$('zn').value=S.nisab;
+fillCat();fillProd();$('al').value=S.alamat||'';showAddr();render();
+syncCloud();
+setInterval(syncCloud,4000);
 </script>
 </body>
 </html>
