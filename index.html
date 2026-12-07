@@ -77,6 +77,7 @@ h2{font-size:1rem;margin:0 0 10px}
 <label>Kategori<select id="fc"></select></label>
 </div>
 <div class="row" id="prow"><label style="flex:2">Jenis produk<select id="fp"></select></label></div>
+<div class="row" id="qrow"><label>Timbangan / jumlah barang<input type="number" id="fq" min="0" step="any" inputmode="decimal" placeholder="mis. 2,5"></label><label>Satuan<select id="fu"><option>Kg</option><option>Gram</option><option>Biji</option><option>Setengah kg</option></select></label></div>
 <div class="row">
 <label style="flex:2">Keterangan tambahan (boleh kosong jika pilih produk)<input id="fk" placeholder="mis. Pembeli Bu Siti"></label>
 <label>Jumlah (Rp)<input type="number" id="fa" min="0" inputmode="numeric" placeholder="0"></label>
@@ -180,7 +181,7 @@ function initCloud(){
 async function fetchAllTx(){
   let out=[],from=0;const step=1000;
   for(;;){
-    const {data,error}=await sb.from('kas_transaksi').select('*').order('id',{ascending:true}).range(from,from+step-1);
+    const {data,error}=await sb.from('kas_transaksi_v2').select('*').order('id',{ascending:true}).range(from,from+step-1);
     if(error)throw error;
     out=out.concat(data);
     if(data.length<step)break;
@@ -201,10 +202,10 @@ async function loadAll(){
   if(loading){again=true;return}
   loading=true;
   try{
-    let {data:st,error:e1}=await sb.from('kas_pengaturan').select('*').eq('id',1).maybeSingle();
+    let {data:st,error:e1}=await sb.from('kas_pengaturan_v2').select('*').eq('id',1).maybeSingle();
     if(e1)throw e1;
     if(!st){
-      const ins=await sb.from('kas_pengaturan').insert({id:1,saldo_awal:0,nisab:DEF_NISAB,alamat:DEF_ALAMAT}).select().single();
+      const ins=await sb.from('kas_pengaturan_v2').insert({id:1,saldo_awal:0,nisab:DEF_NISAB,alamat:DEF_ALAMAT}).select().single();
       if(ins.error)throw ins.error;
       st=ins.data;
     }
@@ -225,8 +226,8 @@ async function loadAll(){
 
 function listen(){
   sb.channel('kas-live')
-    .on('postgres_changes',{event:'*',schema:'public',table:'kas_transaksi'},()=>loadAll())
-    .on('postgres_changes',{event:'*',schema:'public',table:'kas_pengaturan'},()=>loadAll())
+    .on('postgres_changes',{event:'*',schema:'public',table:'kas_transaksi_v2'},()=>loadAll())
+    .on('postgres_changes',{event:'*',schema:'public',table:'kas_pengaturan_v2'},()=>loadAll())
     .subscribe();
   setInterval(loadAll,30000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadAll()});
@@ -236,7 +237,7 @@ function listen(){
 async function saveSet(p){
   if(!sb){setCloud('Cloud belum terhubung','err');return}
   Object.assign(S,p);showAddr();render();
-  const {error}=await sb.from('kas_pengaturan').upsert({id:1,saldo_awal:S.saldoAwal,nisab:S.nisab,alamat:S.alamat});
+  const {error}=await sb.from('kas_pengaturan_v2').upsert({id:1,saldo_awal:S.saldoAwal,nisab:S.nisab,alamat:S.alamat});
   if(error){setCloud('Gagal menyimpan: '+error.message,'err');return}
   setCloud('Tersimpan di cloud · '+jam(),'ok');
 }
@@ -324,20 +325,22 @@ $('add').onclick=async()=>{
   const amt=Number($('fa').value),d=$('fd').value;let desc=$('fk').value.trim();
   const prod=$('prow').classList.contains('hide')?'':$('fp').value;
   if(prod)desc=desc?prod+' · '+desc:prod;
+  const q=Number($('fq').value)||0,u=$('fu').value;
+  if(q>0){const qs=q.toLocaleString('id-ID',{maximumFractionDigits:3})+' '+u;desc=desc?desc+' · '+qs:qs}
   if(!d||!desc||!(amt>0)){$('msg').textContent='Lengkapi tanggal, produk atau keterangan, dan jumlah (lebih dari 0).';return}
   if(!sb){$('msg').textContent='Cloud belum terhubung, data belum bisa disimpan.';return}
   $('msg').textContent='';
   $('add').disabled=true;
-  const {error}=await sb.from('kas_transaksi').insert({tanggal:d,tipe:$('ft').value,kategori:$('fc').value,keterangan:desc,jumlah:Math.round(amt),produk:prod||null});
+  const {error}=await sb.from('kas_transaksi_v2').insert({tanggal:d,tipe:$('ft').value,kategori:$('fc').value,keterangan:desc,jumlah:Math.round(amt),produk:prod||null,qty:q>0?q:null,satuan:q>0?u:null});
   $('add').disabled=false;
   if(error){$('msg').textContent='Gagal menyimpan: '+error.message;return}
-  $('fk').value='';$('fa').value='';fillProd();
+  $('fk').value='';$('fa').value='';$('fq').value='';fillProd();
   vd=d;vm=d.slice(0,7);$('vd').value=vd;$('vm').value=vm;
   loadAll();
 };
 $('tb').onclick=async e=>{
   const id=e.target.dataset.del;if(!id||!sb)return;
-  const {error}=await sb.from('kas_transaksi').delete().eq('id',id);
+  const {error}=await sb.from('kas_transaksi_v2').delete().eq('id',id);
   if(error){setCloud('Gagal menghapus: '+error.message,'err');return}
   loadAll();
 };
@@ -345,15 +348,15 @@ const conf=v=>{['cf','yes','no'].forEach(i=>$(i).classList.toggle('hide',!v));$(
 $('clr').onclick=()=>conf(true);$('no').onclick=()=>conf(false);
 $('yes').onclick=async()=>{
   conf(false);if(!sb)return;
-  const {error}=await sb.from('kas_transaksi').delete().gte('id',0);
+  const {error}=await sb.from('kas_transaksi_v2').delete().gte('id',0);
   if(error){setCloud('Gagal menghapus: '+error.message,'err');return}
   loadAll();
 };
 $('smp').onclick=async()=>{
   if(!sb)return;
   setCloud('Memuat data contoh...');
-  let r=await sb.from('kas_transaksi').delete().gte('id',0);
-  if(!r.error)r=await sb.from('kas_transaksi').insert(seedRows());
+  let r=await sb.from('kas_transaksi_v2').delete().gte('id',0);
+  if(!r.error)r=await sb.from('kas_transaksi_v2').insert(seedRows());
   if(r.error){setCloud('Gagal: '+r.error.message,'err');return}
   await saveSet({saldoAwal:2000000});
   loadAll();
